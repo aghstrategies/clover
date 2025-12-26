@@ -569,8 +569,10 @@ class CRM_Core_Payment_Clover extends CRM_Core_Payment {
     foreach ($financialTrxns as $financialTrxn) {
       $trxn = $financialTrxn;
     }
-    $action = CRM_Core_Payment_Clover::refundOrVoid($trxn);
-    $trxn['action'] = $action;
+    if ($trxn['payment_processor_id.payment_processor_type_id:name'] == 'Clover') {
+      $action = CRM_Core_Payment_Clover::refundOrVoid($trxn);
+      $trxn['action'] = $action;
+    }
     return $trxn;
   }
 
